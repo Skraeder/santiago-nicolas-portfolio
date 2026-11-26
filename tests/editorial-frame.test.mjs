@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync,existsSync} from 'node:fs';
+import {join} from 'node:path';
+const root=process.cwd();const read=p=>readFileSync(join(root,p),'utf8');
+test('homepage is an introduction to Nicolás Schroeder, without human hero imagery',()=>{const html=read('components/PortfolioHome.tsx');assert.match(html,/NICOLÁS/);assert.match(html,/SCHROEDER/);assert.doesNotMatch(html,/SANTIAGO|ROLDÁN/);assert.match(html,/<Contour\/>/);assert.match(html,/id="work"/)});
+test('editorial palette is globally defined',()=>{const css=read('app/ns-system.css');for(const c of ['#101113','#FF571A','#F4F4F2'])assert.ok(css.includes(c),c)});
+test('FRAME GLB contains a distinct photo material and wood material',()=>{const b=readFileSync(join(root,'public/frame/models/nogal-1.glb'));assert.equal(b.toString('ascii',0,4),'glTF');assert.equal(b.readUInt32LE(8),b.length);let len=b.readUInt32LE(12);let data=JSON.parse(b.toString('utf8',20,20+len));const names=data.materials.map(m=>m.name);assert.ok(names.includes('poster'));assert.ok(names.includes('acabado'));assert.ok(data.meshes.length>=10)});
+test('FRAME editor has local photo crop, AR check and original model',()=>{const file=read('components/frame/FrameEditorial.tsx');for(const x of ['fa-crop-controls','canActivateAR','setCustomFile','nogal-1.glb'])assert.ok(file.includes(x),x)});
+test('WebXR gallery is gated behind headset capability',()=>{const file=read('components/frame/SpatialGallery.tsx');assert.match(file,/isSessionSupported\('immersive-vr'\)/);assert.match(file,/disabled={!vrSupported}/);assert.match(file,/WebGLRenderer/)});
+test('frame 3D assets and editorial art are bundled',()=>{for(const p of ['public/frame/models/nogal-1.glb','public/frame/italia-1.webp','public/frame/italia-2.webp','public/frame/italia-3.webp','public/frame/frame-product.webp','public/art/frame-studio.png'])assert.ok(existsSync(join(root,p)),p)});

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import {FrameEditorial} from "@/components/frame/FrameEditorial";
 import {ProjectVisual} from "@/components/ProjectVisual";
 import {CaseResearch} from "@/components/CaseResearch";
 import {ProjectLab} from "@/components/ProjectLab";
@@ -11,9 +12,10 @@ export function ProjectDetail({project,next}:{project:Project;next:Project}){
  const [language,setLanguage]=useLanguage();
  const t=translation[language];
  const es=language==="es";
+ if(project.slug==="frame-private-archive")return <FrameEditorial/>;
  const sections=[{id:"challenge",text:es?"El reto":"Challenge"},{id:"process",text:es?"Método":"Method"},{id:"interactive-lab",text:es?"Laboratorio":"Interactive lab"},{id:"reflection",text:es?"Conclusiones":"Reflection"}];
  return <main className="case-page" id="top"><ReadingProgress/>
-    <header className="case-header wrap"><Link href="/" className="brand" aria-label="Home"><span className="monogram">S<span>/</span>N</span><span className="brand-caption">SANTIAGO NICOLÁS<br/>ROLDÁN SCHROEDER</span></Link><div className="case-header-right"><button type="button" className="language-switch" onClick={()=>setLanguage(language==="en"?"es":"en")} aria-label={es?"Cambiar a inglés":"Switch to Spanish"}>{language.toUpperCase()} ↗</button><Link href="/projects">← {t.back}</Link></div></header>
+    <header className="case-header wrap"><Link href="/" className="brand" aria-label="Home"><span className="monogram">NS<span>/</span></span><span className="brand-caption">NICOLÁS<br/>SCHROEDER</span></Link><div className="case-header-right"><button type="button" className="language-switch" onClick={()=>setLanguage(language==="en"?"es":"en")} aria-label={es?"Cambiar a inglés":"Switch to Spanish"}>{language.toUpperCase()} ↗</button><Link href="/projects">← {t.back}</Link></div></header>
     <section className="case-hero wrap"><p className="eyebrow"><span className="eyebrow-square"/>{project.number} / {project.eyebrow[language]} / {project.year}</p><h1>{project.name}</h1><p className="case-lead">{project.tagline[language]}</p><div className="case-hero-art"><ProjectVisual project={project}/></div></section>
     <section className="case-stats wrap"><div className="stat-lead">{t.evidence}</div>{project.signals.map(x=><div className="case-stat" key={x.value}><strong>{x.value}</strong><span>{x.label[language]}</span></div>)}</section>
     <div className="case-jumpnav wrap" aria-label={es?"Navegación de caso":"Case navigation"}><span>INDEX / {project.number}</span><div>{sections.map((x,i)=><a key={x.id} href={`#${x.id}`}><small>0{i+1}</small>{x.text}</a>)}</div></div>
@@ -30,6 +32,6 @@ export function ProjectDetail({project,next}:{project:Project;next:Project}){
     {project.slug==="predicting-irrigation-need"&&<div className="sx-credits wrap"><span>RESEARCH TEAM</span><p>{es?"Proyecto académico con José Miguel Guevara y Sofía Villegas.":"Academic project with José Miguel Guevara and Sofía Villegas."}</p></div>}
     {project.external && <div className="case-source wrap"><a href={project.external.url} target="_blank" rel="noopener noreferrer">{t.source}: {project.external.label} ↗</a></div>}
     <section className="case-next"><div className="wrap"><span className="eyebrow light">{t.further}</span><Link href={`/projects/${next.slug}`}><span>{next.name}</span><span>↗</span></Link></div></section>
-    <footer className="mini-footer wrap"><Link href="/">S/N — PORTFOLIO</Link><a href="#top">{es?"Volver arriba":"Back to top"} ↑</a><span>2026 · CDMX</span></footer>
+    <footer className="mini-footer wrap"><Link href="/">NS/ — PORTFOLIO</Link><a href="#top">{es?"Volver arriba":"Back to top"} ↑</a><span>2026 · CDMX</span></footer>
   </main>;
 }

@@ -19,3 +19,13 @@ Date: 2026-11-26.
 ## Required follow-up before labeling production-ready
 
 Run `npm install && npm run typecheck && npm run test:logic && npm run build && npm run test:e2e`. If the local toolchain differs, capture concrete logs and fix the exact failure. Review deployed page visually and confirm that no controls are broken. Update this report with dated evidence.
+
+
+## FRAME editorial update — 26 Nov 2026
+- Verified in connected Vercel sandbox: `npm install`, `npm run typecheck`, and `npm run build` were successful.
+- 26/26 logic and content tests passed (`npm run test:logic`).
+- The original FRAME GLB (`nogal-1.glb`) loaded in Chromium with its three materials (`acabado`, `respaldo`, `poster`).
+- Headless Chromium screenshots were inspected for 1440px and 390px widths; neither viewport had horizontal overflow or JavaScript page errors during the initial inspection.
+- The photo upload was exercised; on-page feedback confirmed it was applied. Its generated texture was not independently pixel-diffed. Real hardware AR/VR was not tested.
+- This source package is not deployed to the user's production Vercel domain; publishing requires a GitHub update or additional connected write authorization.
+- During local validation, running `next dev` and `next build` simultaneously in the same `.next` folder caused a server-artifact conflict. Run build and dev sequentially.

@@ -1,85 +1,32 @@
 "use client";
-
-import {useMemo,useState} from "react";
+import {useEffect,useMemo,useRef,useState} from "react";
 import Link from "next/link";
-import {ProjectVisual} from "@/components/ProjectVisual";
+import {projects,experiences,type Category} from "@/data/projects";
 import {ReadingProgress,Reveal,useLanguage} from "@/components/SiteUtilities";
-import {type Category,projects,experiences,translation} from "@/data/projects";
+import {ProjectVisual} from "@/components/ProjectVisual";
 
-function Mark(){return <span className="monogram" aria-label="Santiago Nicolás">S<span>/</span>N</span>}
-
+const categoryNames={data:{en:'DATA / SYSTEMS',es:'DATOS / SISTEMAS'},product:{en:'PRODUCT / EXPERIENCE',es:'PRODUCTO / EXPERIENCIA'},finance:{en:'FINANCIAL ANALYSIS',es:'ANÁLISIS FINANCIERO'}};
+function Contour(){return <svg className="ns-contour" viewBox="0 0 900 780" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><defs><clipPath id="contourClip"><rect width="900" height="780"/></clipPath></defs><g clipPath="url(#contourClip)">{Array.from({length:26},(_,i)=>{const a=i*17;return <path key={i} d={`M ${175+a*.25} ${800+a*.14} C ${420+a*.48} ${642-a*.14} ${295+a*.45} ${350-a*.28} ${760+a*.27} ${125-a*.19} S ${1100+a*.1} ${-80+a*.4} ${1230+a*.3} ${-140+a*.55}`} fill="none" stroke={i%6===0?'#FF571A':'#F4F4F2'} strokeWidth={i%6===0?'1.3':'.65'} strokeOpacity={i%6===0?'.73':'.14'}/>})}</g><path d="M0 590 H900 M420 0 V780" stroke="#FFFFFF" strokeOpacity=".08" strokeWidth=".75"/><g stroke="#FF571A" strokeWidth="1.4"><path d="M640 219v32m-16-16h32M425 615v22m-11-11h22"/></g></svg>}
 export function PortfolioHome(){
- const [language,setLanguage]=useLanguage();
- const [filter,setFilter]=useState<Category|"all">("all");
- const [menuOpen,setMenuOpen]=useState(false);
- const t=translation[language];const es=language==="es";
- const filtered=useMemo(()=>projects.filter(p=>filter==="all"||p.category===filter),[filter]);
- const tabs:[Category|"all",string][]=[["all",t.all],["data",t.data],["product",t.product],["finance",t.finance]];
- const close=()=>setMenuOpen(false);
- return <><ReadingProgress/>
-   <header className="site-header" id="top">
-     <Link className="brand" href="/" aria-label="Home" onClick={close}><Mark/><span className="brand-caption">SANTIAGO NICOLÁS<br/>ROLDÁN SCHROEDER</span></Link>
-     <nav className={menuOpen?"is-open":""} aria-label={es?"Navegación principal":"Main navigation"}>
-       <Link href="/projects" onClick={close}>{t.work}</Link><a href="#experience" onClick={close}>{t.experience}</a><Link href="/about" onClick={close}>{t.about}</Link><a href="#contact" onClick={close}>{t.contact}</a>
-     </nav>
-     <div className="header-actions"><button type="button" className="language-switch" aria-label={es?"Cambiar a inglés":"Switch to Spanish"} onClick={()=>setLanguage(es?"en":"es")}>{language.toUpperCase()} <span>↗</span></button><a className="header-contact" href="mailto:nicorolsch@gmail.com">{t.contact} <span>↗</span></a><button type="button" className="mobile-menu" aria-expanded={menuOpen} aria-label={menuOpen?"Close menu":"Open menu"} onClick={()=>setMenuOpen(x=>!x)}><span/><span/></button></div>
-   </header>
-
-   <main>
-    <section className="hero" aria-labelledby="hero-title">
-      <div className="hero-grain"/>
-      <div className="hero-content wrap">
-        <p className="eyebrow light"><span className="eyebrow-square"/>{t.tag}</p>
-        <div className="hero-title-wrap"><h1 id="hero-title"><span>{t.heroA}</span><br/><em>{t.heroB}</em></h1></div>
-        <div className="hero-subline"><p>{t.heroDescription}</p><a href="#work" className="round-arrow" aria-label={t.explore}>↘</a></div>
-        <div className="hero-foot"><span>SELECTED RESEARCH / 2025—2026</span><span>MEXICO CITY · MX</span><span>SCROLL TO EXPLORE ↓</span></div>
-      </div>
-      <svg className="hero-lines" viewBox="0 0 1000 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        {[0,1,2,3,4,5,6].map(i=><circle key={i} cx="750" cy="370" r={90+i*67} stroke="#f1ece3" strokeOpacity=".09" strokeWidth="1" fill="none"/>)}
-        <path d="M200 710 C340 660 500 480 670 520 S860 350 1100 180" stroke="#e1ad8c" strokeWidth="2" fill="none" strokeDasharray="8 12" className="hero-airroute"/>
-        <circle cx="670" cy="520" r="7" fill="#d5a082"/><circle cx="890" cy="318" r="6" fill="none" stroke="#d5a082" strokeWidth="2"/>
-        <g fontFamily="monospace" fontSize="13" fill="#d7d1ca" opacity=".8"><text x="625" y="563">34° 40&apos; 20&quot;</text><text x="848" y="286">RESEARCH / 01</text></g>
-      </svg>
-    </section>
-
-    <section className="work-section wrap" id="work">
-      <div className="section-overline"><span>01 / {t.work.toUpperCase()}</span><span>2025—2026</span></div>
-      <Reveal><div className="section-heading"><h2>{t.indexTitle}</h2><p>{t.indexDesc}</p></div></Reveal>
-      <div className="filterbar" role="group" aria-label={es?"Filtrar proyectos":"Filter projects"}>
-        {tabs.map(([key,label])=><button key={key} type="button" className={filter===key?"filter active":"filter"} aria-pressed={filter===key} onClick={()=>setFilter(key)}>{label}<span>{key==="all"?projects.length:projects.filter(p=>p.category===key).length}</span></button>)}
-      </div>
-      <div className="project-grid">
-        {filtered.map((p,i)=><Link href={`/projects/${p.slug}`} key={p.slug} className={`project-card ${filter==="all"&&i===0?"project-hero-card":""}`}>
-          <div className="project-card-art"><ProjectVisual project={p}/><span className="art-view-icon" aria-hidden="true">↗</span><span className="project-art-label">{es?"ABRIR ESTUDIO":"OPEN STUDY"} ↗</span></div>
-          <div className="project-card-meta"><span>{p.number} / {p.eyebrow[language]}</span><span>{p.year}</span></div>
-          <div className="project-card-title"><h3>{p.name}</h3><span aria-hidden="true">↗</span></div>
-          <p className="project-card-desc">{p.tagline[language]}</p>
-          {p.featured&&<div className="tagline-strip"><span>{p.signals[0]?.value}</span><span>{p.signals[0]?.label[language]}</span></div>}
-        </Link>)}
-      </div>
-      <div className="work-closer"><span>END OF INDEX / {projects.length.toString().padStart(2,"0")}</span><p>{es?"Cada caso incluye la metodología, los resultados y un laboratorio interactivo con sus límites claramente señalados.":"Every case includes its method, evidence and an interactive lab with explicit boundaries."}</p></div>
-    </section>
-
-    <section className="experiences-section" id="experience"><div className="wrap">
-      <div className="section-overline on-dark"><span>02 / {t.experience.toUpperCase()}</span><span>PROFESSIONAL CONTEXT</span></div>
-      <Reveal><div className="experience-heading"><h2>{t.proTitle}</h2><p>{t.proDesc}</p></div></Reveal>
-      <div className="experience-list">
-        {experiences.map((x,i)=><article className="experience-row" key={x.company}>
-          <span className="experience-no">0{i+1}</span><div><h3>{x.company}</h3><p className="experience-job">{x.title[language]}</p></div><p className="experience-desc">{x.summary[language]}</p><span className="experience-period">{x.period}</span>
-        </article>)}
-      </div><p className="confidential-note">* {t.note}</p>
-    </div></section>
-
-    <section className="process-section wrap" id="process"><div className="section-overline"><span>03 / {es?"PROCESO":"PROCESS"}</span><span>HOW I THINK</span></div>
-     <Reveal><div className="process-title"><h2>{es?"Las herramientas cambian. El método permanece.":"Tools change. The method remains."}</h2><p>{es?"Mi enfoque conecta una pregunta útil con evidencia, validación y una forma clara de compartir resultados.":"My process links a useful question with evidence, validation and a clear way to communicate results."}</p></div></Reveal>
-     <div className="process-grid"><article><span>01 / QUESTION</span><h3>{es?"Definir el problema":"Frame the problem"}</h3><p>{es?"Entender qué decisión importa, qué evidencia existe y qué suposiciones estamos haciendo.":"Identify the decision, available evidence and assumptions."}</p></article><article><span>02 / SYSTEM</span><h3>{es?"Construir y verificar":"Build and verify"}</h3><p>{es?"Procesamiento reproducible, métricas pertinentes y límites documentados.":"Reproducible pipelines, meaningful metrics and documented limitations."}</p></article><article><span>03 / EXPERIENCE</span><h3>{es?"Hacerlo comprensible":"Make it legible"}</h3><p>{es?"Convertir hallazgos complejos en interfaces que ayuden a explorar decisiones.":"Turn complex findings into interfaces that help people explore decisions."}</p></article></div>
-    </section>
-
-    <section className="about-section wrap" id="about"><div className="section-overline"><span>04 / {t.about.toUpperCase()}</span><span>PERSONAL NOTE</span></div>
-      <div className="about-columns"><Reveal><h2>{t.aboutTitle}</h2></Reveal><div><p>{t.aboutBody}</p><div className="about-quote">“{t.aboutEnd}”</div><div className="skill-list"><span>Python & SQL</span><span>Data Analytics</span><span>Machine Learning</span><span>Financial Reasoning</span><span>Product Thinking</span><span>Next.js / TypeScript</span></div><div className="about-actions"><a href="mailto:nicorolsch@gmail.com?subject=Portfolio%20-%20Resume%20request">{es?"Solicitar CV":"Request résumé"} ↗</a><a href="https://github.com/Skraeder" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></div></div>
-    </section>
-
-    <footer className="site-footer" id="contact"><div className="wrap"><p className="eyebrow light">05 / CONTACT</p><h2>{t.contactTitle}<br/><em>{t.contactBody}</em></h2><div className="footer-links"><a href="mailto:nicorolsch@gmail.com">{t.email} ↗</a><a href="https://www.linkedin.com/in/santiago-nicolas-roldan-schroeder" target="_blank" rel="noopener noreferrer">{t.linkedin} ↗</a><a href="https://github.com/Skraeder" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div><div className="footer-bottom"><Mark/><span>{t.bottom}</span><a href="#top">{es?"VOLVER ARRIBA":"BACK TO TOP"} ↑</a></div></div></footer>
-   </main>
- </>;
+ const [lang,setLang]=useLanguage(),[menu,setMenu]=useState(false),[filter,setFilter]=useState<Category|'all'>('all');
+ const es=lang==='es';const filtered=useMemo(()=>projects.filter(p=>filter==='all'||p.category===filter),[filter]);
+ const hero=useRef<HTMLElement>(null);const [position,setPosition]=useState({x:0,y:0});
+ useEffect(()=>{const t=document.documentElement;t.lang=lang;},[lang]);
+ useEffect(()=>{if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;const shell=document.querySelector('.ns-shell');const targets=Array.from(document.querySelectorAll('.ns-selected-project, .ns-experience-row'));const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('ns-visible');observer.unobserve(entry.target)}})},{threshold:.12,rootMargin:'0px 0px -45px 0px'});targets.forEach(el=>observer.observe(el));shell?.classList.add('ns-motion-ready');return()=>{observer.disconnect();shell?.classList.remove('ns-motion-ready')}},[filter]);
+ return <div className="ns-shell" id="top"><ReadingProgress/>
+  <header className="ns-navigation"><Link className="ns-mark" href="/" aria-label="Nicolás Schroeder home">NS<span>/</span></Link><span className="ns-nav-name">NICOLÁS<br/>SCHROEDER</span><nav className={menu?'ns-navlinks open':'ns-navlinks'} aria-label="Main navigation"><a href="#work" onClick={()=>setMenu(false)}>WORK</a><a href="#experience" onClick={()=>setMenu(false)}>EXPERIENCE</a><a href="#about" onClick={()=>setMenu(false)}>ABOUT</a><a href="#contact" onClick={()=>setMenu(false)}>CONTACT</a></nav><div className="ns-nav-controls"><button type="button" className="ns-lang" onClick={()=>setLang(es?'en':'es')}>{lang.toUpperCase()} <span>↗</span></button><button type="button" className="ns-menu" aria-expanded={menu} onClick={()=>setMenu(!menu)}>{menu?'CLOSE':'MENU'}</button></div></header>
+  <main><section className="ns-intro" ref={hero} onPointerMove={e=>{if(window.matchMedia('(pointer: fine) and (prefers-reduced-motion: no-preference)').matches){const r=e.currentTarget.getBoundingClientRect();setPosition({x:(e.clientX-r.left-r.width/2)*.013,y:(e.clientY-r.top-r.height/2)*.012})}}} onPointerLeave={()=>setPosition({x:0,y:0})}>
+    <div className="ns-hero-viz" style={{transform:`translate3d(${position.x}px,${position.y}px,0)`}}><Contour/></div><div className="ns-hero-overlay"/>
+    <div className="ns-intro-overline"><span>PORTFOLIO / 2026</span><span>MEXICO CITY / MX</span><span>INDUSTRIAL ENGINEERING<br/>DATA & DECISION SYSTEMS</span></div>
+    <h1><span>NICOLÁS</span><span>SCHROEDER</span></h1>
+    <div className="ns-intro-content"><div className="ns-swatchline"/><div><p className="ns-intro-descriptor">{es?'Trabajo entre datos, ingeniería y productos digitales.':'I work across analytics, engineering and digital products.'}</p><div className="ns-hero-actions"><a className="ns-action-primary" href="#work">{es?'EXPLORAR PROYECTOS':'EXPLORE WORK'} <span>↗</span></a><a className="ns-action-secondary" href="#about">{es?'SOBRE MÍ':'ABOUT ME'} ↗</a></div></div></div>
+    <div className="ns-hero-bottom"><span>NS/ — INDEPENDENT PORTFOLIO</span><span>SCROLL TO DISCOVER ↓</span></div>
+  </section>
+  <section className="ns-selected" id="work"><div className="ns-section-frame"><span>01 / SELECTED WORK</span><span>{projects.length.toString().padStart(2,'0')} PROJECTS</span></div><div className="ns-selected-heading"><h2>{es?'TRABAJO':'SELECTED'}<br/><em>{es?'SELECCIONADO.':'WORK.'}</em></h2><p>{es?'Datos, producto e ingeniería. Cada proyecto tiene un método, resultados y límites que vale la pena entender.':'Data, product, engineering. Each case has a method, evidence and boundaries worth understanding.'}</p></div><div className="ns-work-filters" role="group" aria-label={es?'Filtrar proyectos':'Filter projects'}>{([['all',es?'TODOS':'ALL'],['data','DATA'],['product','PRODUCT'],['finance','FINANCE']] as const).map(([key,label])=><button key={key} type="button" aria-pressed={filter===key} onClick={()=>setFilter(key)}>{label} <sup>{key==='all'?projects.length:projects.filter(x=>x.category===key).length}</sup></button>)}</div>
+  <div className="ns-selected-list">{filtered.map((p,index)=><Link key={p.slug} className={`ns-selected-project ns-project-${p.visual} ${index%2?'reverse':''}`} href={`/projects/${p.slug}`}><div className="ns-project-visual">{p.visual==='frame'?<img src="/art/frame-studio.png" alt="Conceptual FRAME modular photo frame in gallery lighting" loading="lazy"/>:p.visual==='flight'?<img src="/art/airport-twilight.webp" alt="Airfield at dusk" loading="lazy"/>:<ProjectVisual project={p}/>}<span className="ns-image-indicator">VIEW CASE ↗</span></div><div className="ns-project-info"><span className="ns-project-number">{p.number} / {p.year}</span><span className="ns-project-type">{categoryNames[p.category][lang]}</span><h3>{p.name}</h3><p>{p.tagline[lang]}</p><span className="ns-project-link">{es?'VER PROYECTO':'EXPLORE PROJECT'} <b>↗</b></span></div></Link>)}</div>
+  </section>
+  <section className="ns-experience" id="experience"><div className="ns-section-frame"><span>02 / PROFESSIONAL EXPERIENCE</span><span>RESEARCH + INDUSTRY</span></div><h2>{es?'FUERA DEL':'BEYOND THE'}<br/><em>{es?'AULA.':'CLASSROOM.'}</em></h2>{experiences.map((x,i)=><article key={x.company} className="ns-experience-row"><span>0{i+1}</span><div><h3>{x.company}</h3><p>{x.title[lang]}</p></div><p>{x.summary[lang]}</p><small>{x.period}</small></article>)}<p className="ns-confidential">{es?'Resultados profesionales resumidos sin revelar información confidencial.':'Professional work summarized without disclosing confidential information.'}</p></section>
+  <section className="ns-about" id="about"><div className="ns-section-frame"><span>03 / ABOUT</span><span>NICOLÁS SCHROEDER</span></div><div className="ns-about-grid"><h2>{es?'CURIOSIDAD POR':'INTERESTED IN'}<br/><em>{es?'LOS SISTEMAS.':'HOW THINGS WORK.'}</em></h2><div><p>{es?'Estudio Ingeniería Industrial en la Universidad Panamericana. Me interesa comprender los sistemas desde los datos y convertir ese análisis en herramientas útiles.':'I study Industrial Engineering at Universidad Panamericana. I’m interested in understanding how systems behave, then turning analysis into tools people can actually use.'}</p><div className="ns-skillstream">PYTHON / SQL / DATABRICKS / MACHINE LEARNING / NEXT.JS / PRODUCT DESIGN</div><Link href="/about">{es?'MÁS SOBRE MI TRABAJO':'MORE ABOUT MY WORK'} ↗</Link></div></div></section>
+  <footer className="ns-footer" id="contact"><div className="ns-section-frame"><span>04 / CONTACT</span><span>MEXICO CITY</span></div><span className="ns-footer-preface">{es?'¿HABLAMOS?':'LET’S CONNECT.'}</span><a className="ns-mail" href="mailto:nicorolsch@gmail.com">LET&apos;S TALK <span>↗</span></a><div className="ns-footer-links"><span>© 2026 NICOLÁS SCHROEDER</span><div><a href="https://github.com/Skraeder" target="_blank" rel="noreferrer">GITHUB ↗</a><a href="https://www.linkedin.com/in/santiago-nicolas-roldan-schroeder" target="_blank" rel="noreferrer">LINKEDIN ↗</a></div><a href="#top">BACK TO TOP ↑</a></div></footer>
+  </main></div>
 }

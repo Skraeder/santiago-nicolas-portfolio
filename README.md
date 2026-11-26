@@ -1,6 +1,6 @@
-# S/N — Selected Works
+# NS/ — Nicolás Schroeder
 
-Personal research and product portfolio of **Santiago Nicolás Roldán Schroeder**. Six bilingual case studies in data science, operations, design and finance, implemented with Next.js App Router, React 19 and TypeScript.
+Personal research and product portfolio of **Nicolás Schroeder**. Six bilingual case studies in data science, operations, design and finance, implemented with Next.js App Router, React 19 and TypeScript.
 
 This is a working source-code project, **not** an image of a website. Its maps, comparison charts, controllable journeys, Monte Carlo motor, frame geometry, gallery, agricultural index and financial sensitivity panels are written in code. All illustrative scenarios are identified as such.
 
@@ -13,7 +13,7 @@ This is a working source-code project, **not** an image of a website. Its maps, 
 | `/about` | Education, DiDi/KONNEN, skills, contact | Bilingual |
 | `/projects/flight-delay-intelligence` | BTS dataset, XGBoost, aircraft rotations, limitations | Airport route builder, animated flight, deterministic Monte Carlo, ROC/PR & confusion matrix, propagation explorer |
 | `/projects/predicting-irrigation-need` | 630K-record Kaggle preparation milestone | Responsive field cross-section, humidity/rain/temperature/soil controls and disclosed rule-based stress index |
-| `/projects/frame-private-archive` | Technical concept and parametric design | Canvas 3D object with pointer rotation/zoom, finishes, exploded view, local photo upload, browser spatial gallery |
+| `/projects/frame-private-archive` | Technical concept and 3D design with pointer rotation/zoom, finishes, exploded view, local photo upload, browser spatial gallery |
 | `/projects/gap-cbx-investment-case` | Independent investment research | Normalized illustrative EV/EBITDA sensitivity |
 | `/projects/energy-financial-forecasting` | Four-year academic forecast study | Revenue scenarios, operating cost, CAPEX and index table |
 | `/projects/process-mapping-talent-analytics` | Recruitment and quarterly performance design | Process flow, RACI, conceptual 9-box |
@@ -64,7 +64,7 @@ No keys or Databricks credentials are necessary: this portfolio presents **offli
 - The Monte Carlo engine is `lib/flight-sim.ts`, deterministic with seed.
 - The irrigation teaching index is `lib/agri-sim.ts`, **not** a Kaggle ML prediction.
 - FRAME renders a parametric object and browser spatial room in `components/frame/FrameExperience.tsx`; **headset VR / commercial AR is not verified**.
-- The only photographic site asset (`public/art/airport-twilight.webp`) is generated editorial aviation artwork without UI text. Graphs, copy and controls are HTML/SVG/Canvas, not AI screenshot images.
+- Dedicated editorial image assets include an aviation scene and a conceptual FRAME product still life. Diagrams, charts, copy, controls and layout are written in HTML, React, SVG and WebGL; no AI-generated screenshot is used as an interface.
 - The original résumé contains personal data. No downloadable résumé PDF is bundled; contact details are limited to a public professional email and profile links.
 - DiDi and KONNEN are **past** experiences. **KPMG is not part of the work history**.
 - Flight Delay is collaborative (José Miguel Guevara and Diego García). Irrigation was developed with José Miguel Guevara and Sofía Villegas. Academic collaborations are credited within case studies.
@@ -86,3 +86,24 @@ The following are implemented simulations (real code), **not** deployed predicti
 - `docs/CHANGELOG.md` — how the V2 code was changed.
 
 **Current verification:** 17 logic/content tests passed. TypeScript source passed syntax transpilation and a restricted static type pass using temporary declarations. A full Next.js build and browser E2E check were **not completed** in the authoring container because it cannot resolve the npm registry. This is disclosed rather than treated as a successful production release.
+
+
+## Editorial rebuild — 26 November 2026
+
+The homepage was redesigned as an introduction to **Nicolás Schroeder** with the globally shared `#101113`, `#FF571A`, `#F4F4F2` visual system. `components/PortfolioHome.tsx` and `app/ns-system.css` own that treatment. Other pages retain their substantive source documentation and interactive laboratories, while their visible brand is normalized. The homepage is composed from actual HTML/CSS/SVG and is **not** an AI-generated screenshot.
+
+**FRAME:** the editor uses a rebuilt FRAME GLB, included in `public/frame/models/nogal-1.glb` and generated from the documented concept dimensions. Material variants, image upload, zoom and image-position adjustments modify the viewer texture. The browser gallery is implemented with Three.js; VR is only enabled if `navigator.xr.isSessionSupported('immersive-vr')` returns true. On other devices it is disabled. AR uses the model-viewer AR activation API, also gated by device support. External AR viewers may not preserve runtime photo changes; do not claim personalized AR output without confirming on the device. The physical mechanism is conceptual and has not been fabrication validated.
+
+**Assets:** original and locally generated FRAME concept assets are shipped with the project. A dedicated conceptual FRAME product still life is included as an independent image, not as a simulated webpage (`public/art/frame-studio.png`). Natural photograph colors do not replace the 3-color UI identity.
+
+**Flight Delay:** the Monte Carlo simulation is an illustrative scenario tool with transparent assumptions, **not** a production model serving route-specific risk. XGBoost figures cited in the project come from notebooks. No new external data feeds or inference service is claimed.
+
+### Production readiness checklist
+
+- [ ] Install dependencies with network connectivity; verify FRAME asset download succeeded.
+- [ ] `npm run typecheck`, `npm run test:logic`, `npm run build`.
+- [ ] `npx playwright install chromium && npm run test:e2e`; inspect actual screenshots at 1440, 1280, 768 and 390 px.
+- [ ] Check uploaded photographs and custom crop in model-viewer on an actual browser.
+- [ ] Check 3D gallery pointer/keyboard navigation on desktop and touch on mobile.
+- [ ] Test AR / VR on supported real hardware; do not label either feature verified otherwise.
+- [ ] Deploy to a Vercel Preview URL first and promote only after visual review.

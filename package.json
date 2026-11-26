@@ -1,5 +1,5 @@
 {
-  "name": "nicolas-roldan-portfolio",
+  "name": "nicolas-schroeder-portfolio",
   "version": "3.0.0",
   "private": true,
   "scripts": {
@@ -15,14 +15,18 @@
   "dependencies": {
     "next": "^15.5.29",
     "react": "^19.1.0",
-    "react-dom": "^19.1.0"
+    "react-dom": "^19.1.0",
+    "three": "^0.179.1",
+    "@google/model-viewer": "^4.4.0"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
     "@types/react": "^19.1.0",
     "@types/react-dom": "^19.1.0",
     "typescript": "^5.9.0",
-    "@playwright/test": "^1.65.1"
+    "@playwright/test": "^1.65.1",
+    "@types/three": "^0.179.0",
+    "@types/webxr": "^0.5.24"
   },
   "type": "module"
 }
