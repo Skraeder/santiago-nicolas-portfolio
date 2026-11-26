@@ -20,7 +20,7 @@ export function PortfolioHome(){
    <header className="site-header" id="top">
      <Link className="brand" href="/" aria-label="Home" onClick={close}><Mark/><span className="brand-caption">SANTIAGO NICOLÁS<br/>ROLDÁN SCHROEDER</span></Link>
      <nav className={menuOpen?"is-open":""} aria-label={es?"Navegación principal":"Main navigation"}>
-       <a href="#work" onClick={close}>{t.work}</a><a href="#experience" onClick={close}>{t.experience}</a><a href="#about" onClick={close}>{t.about}</a><a href="#contact" onClick={close}>{t.contact}</a>
+       <Link href="/projects" onClick={close}>{t.work}</Link><a href="#experience" onClick={close}>{t.experience}</a><Link href="/about" onClick={close}>{t.about}</Link><a href="#contact" onClick={close}>{t.contact}</a>
      </nav>
      <div className="header-actions"><button type="button" className="language-switch" aria-label={es?"Cambiar a inglés":"Switch to Spanish"} onClick={()=>setLanguage(es?"en":"es")}>{language.toUpperCase()} <span>↗</span></button><a className="header-contact" href="mailto:nicorolsch@gmail.com">{t.contact} <span>↗</span></a><button type="button" className="mobile-menu" aria-expanded={menuOpen} aria-label={menuOpen?"Close menu":"Open menu"} onClick={()=>setMenuOpen(x=>!x)}><span/><span/></button></div>
    </header>

@@ -1,81 +1,88 @@
-# S/N — Selected Works · Portfolio v2
+# S/N — Selected Works
 
-An editorial, bilingual, responsive portfolio for Santiago Nicolás Roldán Schroeder. Built in Next.js / React / TypeScript with **bespoke SVG illustrations**, readable case studies and small, directly interactive labs. No commercial map tiles, tracking SDKs or API keys required.
+Personal research and product portfolio of **Santiago Nicolás Roldán Schroeder**. Six bilingual case studies in data science, operations, design and finance, implemented with Next.js App Router, React 19 and TypeScript.
 
-## Contents
+This is a working source-code project, **not** an image of a website. Its maps, comparison charts, controllable journeys, Monte Carlo motor, frame geometry, gallery, agricultural index and financial sensitivity panels are written in code. All illustrative scenarios are identified as such.
 
-- Main index: 5 selected projects, filters, professional experience, method and contact.
-- Dedicated detail pages for each project: challenge, methodology, real evidence, caveats and contribution.
-- Interactive experiments:
-  - **Flight Delay**: verified retrospective XGBoost comparison; Monte Carlo scenario illustrating historical aircraft-delay transitions.
-  - **Irrigation**: transparent rule-based stress index with moisture/rainfall/temperature controls (not a trained competition model).
-  - **FRAME**: concept configurator for cartridges, palette, finish and perspective (not functioning AR or a manufactured device).
-  - **GAP × CBX**: generic normalized EV/EBITDA sensitivity study, not a valuation of the companies.
-  - **Energy Financial Forecasting**: normalized four-year scenario index; not an output of the academic spreadsheet.
-- Persistent EN/ES switch, mobile menu, scroll progress, reduced-motion support, semantic labels, custom OG share image and favicon.
+## What is inside
 
-## Install & run
+| Route | Content | Interaction |
+|---|---|---|
+| `/` | Curated homepage, experience, work, contact | EN/ES, filters, links, scroll |
+| `/projects` | Six-project archive | Category filters and case links |
+| `/about` | Education, DiDi/KONNEN, skills, contact | Bilingual |
+| `/projects/flight-delay-intelligence` | BTS dataset, XGBoost, aircraft rotations, limitations | Airport route builder, animated flight, deterministic Monte Carlo, ROC/PR & confusion matrix, propagation explorer |
+| `/projects/predicting-irrigation-need` | 630K-record Kaggle preparation milestone | Responsive field cross-section, humidity/rain/temperature/soil controls and disclosed rule-based stress index |
+| `/projects/frame-private-archive` | Technical concept and parametric design | Canvas 3D object with pointer rotation/zoom, finishes, exploded view, local photo upload, browser spatial gallery |
+| `/projects/gap-cbx-investment-case` | Independent investment research | Normalized illustrative EV/EBITDA sensitivity |
+| `/projects/energy-financial-forecasting` | Four-year academic forecast study | Revenue scenarios, operating cost, CAPEX and index table |
+| `/projects/process-mapping-talent-analytics` | Recruitment and quarterly performance design | Process flow, RACI, conceptual 9-box |
 
-Requirements: Node.js 20.9+ (Node.js 22 recommended), npm.
+### Start locally
+
+Node.js **22+** recommended. From the folder containing `package.json`:
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open http://localhost:3000.
-
-For a production build:
+Open `http://localhost:3000`. For a production build:
 
 ```bash
+npm run typecheck
+npm run test:logic
 npm run build
 npm run start
 ```
 
-Pure-function checks (Node 22+):
+Optional end-to-end browser tests:
 
 ```bash
-npm run test:logic
+npx playwright install chromium
+npm run test:e2e
 ```
 
-## Deploy to Vercel
+Playwright saves screenshots of 1440/1024/768/390 px viewport checks under `test-results/`. Do not commit screenshots containing private account details.
 
-1. Create a fresh GitHub repository for the portfolio (do **not** mix it into the `flight-delay-bigdata` team repository).
-2. Push the **contents** of this folder so `package.json` is at the repository root.
-3. In Vercel → Add New → Project → Import Git Repository; choose `Next.js`, Root Directory `./`.
-4. Deploy. Future pushes to the production branch will trigger new deployments automatically.
-5. Optional: set `NEXT_PUBLIC_SITE_URL` to your final HTTPS domain so Open Graph metadata uses the canonical domain.
-6. Check language switch, the five case study routes, interactive controls, mobile layout and social previews.
+### Deploy with Vercel
 
-**Privacy:** The uploaded source résumé contains personal contact information. This repository deliberately does NOT bundle a public résumé PDF. The ‘Request résumé’ link opens an email draft; only publish a sanitized PDF if desired.
+1. Create or use a **separate personal portfolio** repository. Do not mix this site into the collaborative `flight-delay-bigdata` codebase.
+2. Push **the contents of this directory**. `package.json` must be at the repository root.
+3. Vercel → New Project → Import repository → Next.js → Root Directory `./`.
+4. Leave Build and Output commands at Next.js defaults. Optionally configure `NEXT_PUBLIC_SITE_URL=https://your-real-domain.example` after assigning the domain.
+5. Deploy, then check all eight route groups, mobile menu, EN/ES, five labs, contact links and the interactive gallery.
+6. A successful Vercel build is **still required** before treating the website as production-verified.
 
-## Factual integrity and data provenance
+No keys or Databricks credentials are necessary: this portfolio presents **offline historical results** and **self-contained scenarios**. To integrate validated route-level exports later, see `docs/DATA_INTEGRATION.md`.
 
-- Flight Delay retrospective analytical subset: 8,655,359 flight records; weather classification ROC-AUC 0.6917 (Notebook 05), plausible aircraft-leg transitions 4,422,412 (Notebook 06).
-- Baseline vs weather test, 44,687 flights: ROC-AUC 0.6758 vs 0.6917, PR-AUC 0.3512 vs 0.3808. Captured delayed flights: top 5% 989 vs 1121, top 10% 1903 vs 2039.
-- Flight cascade lab uses historical **descriptive** transition rates of 14.50% / 48.11% from the 30-origin-airport subset, with an explicit homogeneous Markov scenario and invented configurable time-value assumptions. It is NOT a route prediction, calibrated causal forecast or airline itinerary simulator.
-- Irrigation Need: documented EDA/feature engineering milestone, 630k rows, 20 predictors, 3 target classes; no unverified final model score is asserted.
-- FRAME: technical concept, dimensions, modular cartridge designs and verification plans; no physical validation, functional AR or VR is claimed.
-- GAP × CBX and Energy demos use **hypothetical indices only**, not corporate disclosed figures or the source financial projection.
-- Professional experience summaries omit confidential raw data.
+### Content and privacy
 
-## Files
+- Edit project text, names, factual metrics and links in `data/projects.ts`.
+- Edit research notes in `data/research.ts`.
+- Edit airports in `data/airports.ts` (reference coordinates only; *no flight-route observations*).
+- The Monte Carlo engine is `lib/flight-sim.ts`, deterministic with seed.
+- The irrigation teaching index is `lib/agri-sim.ts`, **not** a Kaggle ML prediction.
+- FRAME renders a parametric object and browser spatial room in `components/frame/FrameExperience.tsx`; **headset VR / commercial AR is not verified**.
+- The only photographic site asset (`public/art/airport-twilight.webp`) is generated editorial aviation artwork without UI text. Graphs, copy and controls are HTML/SVG/Canvas, not AI screenshot images.
+- The original résumé contains personal data. No downloadable résumé PDF is bundled; contact details are limited to a public professional email and profile links.
+- DiDi and KONNEN are **past** experiences. **KPMG is not part of the work history**.
+- Flight Delay is collaborative (José Miguel Guevara and Diego García). Irrigation was developed with José Miguel Guevara and Sofía Villegas. Academic collaborations are credited within case studies.
 
-```text
-app/                 # Next.js routes, layout, SEO, CSS
-components/          # Home, project details, visualizations, labs, utilities
-data/projects.ts      # EN/ES portfolio text and data
-lib/scenarios.ts     # Pure illustrative scenario math
-public/og-cover.png  # Original share image
-app/icon.svg         # Original SVG favicon
-tests/                # Node built-in test runner tests
-preview-polished.html# Static visual preview (not a Next.js build)
-```
+### Source integrity and scenarios
 
-## Scope of verification
+Please read `docs/CONTENT_PROVENANCE.md` and `docs/ASSUMPTIONS_AND_LIMITATIONS.md`. The 8.65M flight count, ROC-AUC comparison and transition rates come from the academic Databricks notebooks; **route-level probabilities are not available** in this site. The simulator does not silently substitute global descriptive rates for any flight path.
 
-The code is shipped as source and has passed TypeScript/JSX syntax parsing and nine pure-function tests locally. A complete `next build` was **not completed in the authoring environment** because dependency installation was unable to finish; run `npm install && npm run build` in your own environment or inspect Vercel build logs. If it fails, use the exact error to address missing dependencies or type issues.
+The following are implemented simulations (real code), **not** deployed predictive models: flight itinerary Monte Carlo, irrigation stress rules and financial projections. This distinction is visible in their respective user interfaces.
 
-## Credits
+### Design and quality
 
-Santiago Nicolás Roldán Schroeder — personal portfolio. The source projects include academic collaborations. Flight Delay was developed with José Miguel Guevara and Diego García; Irrigation with José Miguel Guevara and Sofía Villegas. Other cases credit team participation where known. The portfolio does not imply exclusive authorship of collaborative research.
+- `docs/DESIGN_SYSTEM.md` — layout, color, content and movement rules.
+- `docs/CONTENT_PROVENANCE.md` — factual claim traceability.
+- `docs/ASSUMPTIONS_AND_LIMITATIONS.md` — model cards and caveats.
+- `docs/DATA_INTEGRATION.md` — schema for optional route-level model exports.
+- `docs/DEPLOYMENT.md` — release checklist and Vercel settings.
+- `docs/VALIDATION.md` — executed and blocked checks.
+- `docs/CHANGELOG.md` — how the V2 code was changed.
+
+**Current verification:** 17 logic/content tests passed. TypeScript source passed syntax transpilation and a restricted static type pass using temporary declarations. A full Next.js build and browser E2E check were **not completed** in the authoring container because it cannot resolve the npm registry. This is disclosed rather than treated as a successful production release.

@@ -61,6 +61,13 @@ export function ProjectVisual({ project, compact = false }: {project: Project; c
           <text x="570" y="364" fill="#f8ead6" fontSize="12" fontFamily="monospace">Y1 — Y4</text>
         </svg>
       )}
+      {project.visual === "process" && (
+        <svg viewBox="0 0 700 390" className="art-svg" role="img" aria-label="Process diagram">
+          <g fill="none" stroke="#aecac0" strokeOpacity=".65" strokeWidth="2"><path d="M115 190H268M355 190H503"/><path d="M278 172l-10 18 10 18 M513 172l-10 18 10 18"/><path d="M330 205V305H555"/></g>
+          <g fill="#2c4d48" stroke="#a1c7b8" strokeWidth="2"><rect x="32" y="141" width="180" height="96" rx="6"/><rect x="270" y="141" width="160" height="96" rx="6"/><rect x="492" y="141" width="175" height="96" rx="6"/><rect x="470" y="289" width="165" height="60" rx="5"/></g>
+          <g fontFamily="monospace" fontSize="17" fill="#f1e8d8"><text x="65" y="195">INTAKE</text><text x="299" y="195">REVIEW</text><text x="518" y="195">DECISION</text><text x="504" y="325">FOLLOW-UP</text></g>
+        </svg>
+      )}
       <div className="art-coordinate bottom">{project.category.toUpperCase()} / {project.year}</div>
     </div>
   );

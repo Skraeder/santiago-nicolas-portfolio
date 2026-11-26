@@ -1,0 +1,2 @@
+import Link from 'next/link';
+export default function NotFound(){return <main style={{minHeight:'100svh',display:'grid',placeItems:'center',background:'#172725',color:'#f4eee6',padding:32,textAlign:'center'}}><div><p style={{fontSize:12,letterSpacing:3,color:'#c68b6e'}}>S / N — NOT FOUND</p><h1 style={{font:'normal clamp(55px,9vw,150px) Georgia,serif',margin:'25px 0',letterSpacing:'-.07em'}}>404.</h1><p>This page is not in the archive.</p><p><Link href="/projects" style={{textDecoration:'underline',textUnderlineOffset:8}}>Explore selected work ↗</Link></p></div></main>}

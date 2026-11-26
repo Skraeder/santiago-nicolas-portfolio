@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {simulateJourney,quantile,clampNumber} from '../lib/flight-sim.ts';
+const base={legs:3,trials:5000,seed:1097,delayRisk:.23,severityMinutes:38,carryover:.12,connectionBuffer:65,timeValue:250,rebookingCost:1800,otherCosts:0};
+test('fixed seed produces identical Monte Carlo output',()=>assert.deepEqual(simulateJourney(base),simulateJourney(base)));
+test('different seed changes draws',()=>assert.notDeepEqual(simulateJourney(base).totals,simulateJourney({...base,seed:1100}).totals));
+test('percentiles ordered and bins sum to N',()=>{const r=simulateJourney(base);assert.ok(r.mean>=0&&r.median<=r.p90&&r.p90<=r.p95);assert.equal(r.histogram.reduce((s,x)=>s+x.n,0),base.trials)});
+test('cost sensitivity responds to time value',()=>{const a=simulateJourney(base),b=simulateJourney({...base,timeValue:500});assert.ok(b.costMean>a.costMean)});
+test('connection risk responds to buffer',()=>{const a=simulateJourney({...base,connectionBuffer:20}),b=simulateJourney({...base,connectionBuffer:180});assert.ok(a.missed>=b.missed)});
+test('no NaN on invalid values',()=>{const r=simulateJourney({...base,delayRisk:NaN,timeValue:Infinity});assert.ok(Number.isFinite(r.mean)&&Number.isFinite(r.costMean))});
+test('quantile interpolates correctly',()=>assert.equal(quantile([0,10,20,30],.5),15));
+test('input bounds enforced',()=>assert.equal(clampNumber(-200,0,100),0));
