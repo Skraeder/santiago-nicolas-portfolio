@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {simulateCascade,irrigationStress,valuationIndex,revenueIndexSeries,TRANSITIONS} from '../lib/scenarios.ts';
+test('historical transition rates are documented and in range',()=>{assert.equal(TRANSITIONS.afterOnTime,.145);assert.equal(TRANSITIONS.afterDelayed,.4811)});
+test('fixed seed produces reproducible cascade',()=>{const a=simulateCascade(23,60,250,42);const b=simulateCascade(23,60,250,42);assert.deepEqual(a,b)});
+test('cascade frequencies and probabilities remain bounded',()=>{const a=simulateCascade(50,90,250,42);for(const p of [...a.rate,a.any,a.all])assert.ok(p>=0&&p<=1)});
+test('initial state extremes are respected',()=>{assert.equal(simulateCascade(0,60,100,7).rate[0],0);assert.equal(simulateCascade(100,60,100,7).rate[0],1)});
+test('financial cost follows declared assumption',()=>{const a=simulateCascade(23,60,250,42);const b=simulateCascade(23,120,250,42);assert.ok(Math.abs(2*a.cost-b.cost)<1e-9)});
+test('higher moisture lowers illustrative irrigation stress',()=>{assert.ok(irrigationStress(70,10,30,'growth')<irrigationStress(20,10,30,'growth'))});
+test('irrigation illustrative index is bounded',()=>{assert.ok(irrigationStress(100,50,15,'harvest')>=0);assert.ok(irrigationStress(0,0,45,'growth')<=100)});
+test('valuation sensitivity uses normalized EBITDA index',()=>{assert.equal(valuationIndex(100,9,0),900);assert.equal(valuationIndex(100,9,20),1080)});
+test('financial forecast starts at 100 and contains 5 points',()=>{const x=revenueIndexSeries(10,3);assert.equal(x.length,5);assert.equal(x[0].revenue,100);assert.ok(Math.abs(x[4].revenue-146.41)<.01)});
